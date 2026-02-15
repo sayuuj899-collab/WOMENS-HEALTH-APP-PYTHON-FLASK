@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Weekly Log{% endblock %}
+{% block content %}
+<div class="glass-card fade-in" style="max-width: 600px; margin: 0 auto;">
+    <h2 class="gradient-text mb-3">📝 Weekly Pregnancy Log</h2>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.week_number.label(class="form-label") }}
+            {{ form.week_number(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.log_date.label(class="form-label") }}
+            {{ form.log_date(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.weight.label(class="form-label") }}
+            {{ form.weight(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.blood_pressure_systolic.label(class="form-label") }}
+            {{ form.blood_pressure_systolic(class="form-control", placeholder="e.g., 120") }}
+        </div>
+        <div class="form-group">
+            {{ form.blood_pressure_diastolic.label(class="form-label") }}
+            {{ form.blood_pressure_diastolic(class="form-control", placeholder="e.g., 80") }}
+        </div>
+        <div class="checkbox-group mb-2">
+            {{ form.nausea() }} {{ form.nausea.label() }}
+        </div>
+        <div class="checkbox-group mb-2">
+            {{ form.fatigue() }} {{ form.fatigue.label() }}
+        </div>
+        <div class="checkbox-group mb-2">
+            {{ form.back_pain() }} {{ form.back_pain.label() }}
+        </div>
+        <div class="checkbox-group mb-3">
+            {{ form.swelling() }} {{ form.swelling.label() }}
+        </div>
+        <div class="form-group">
+            {{ form.notes.label(class="form-label") }}
+            {{ form.notes(class="form-control") }}
+        </div>
+        <button type="submit" class="glass-button w-full">Save Weekly Log</button>
+    </form>
+</div>
+{% endblock %}

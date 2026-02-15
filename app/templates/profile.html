@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Women's Health App{% endblock %}
+
+{% block content %}
+<div class="glass-card fade-in" style="max-width: 700px; margin: 0 auto;">
+    <h2 class="gradient-text mb-3">👤 Your Profile</h2>
+    
+    <div style="background: rgba(244, 114, 182, 0.05); padding: 1.5rem; border-radius: 16px; margin-bottom: 1.5rem;">
+        <div class="flex-between mb-2">
+            <span style="color: var(--text-light);">Username:</span>
+            <strong>{{ current_user.username }}</strong>
+        </div>
+        <div class="flex-between mb-2">
+            <span style="color: var(--text-light);">Email:</span>
+            <strong>{{ current_user.email }}</strong>
+        </div>
+        {% if current_user.full_name %}
+        <div class="flex-between mb-2">
+            <span style="color: var(--text-light);">Full Name:</span>
+            <strong>{{ current_user.full_name }}</strong>
+        </div>
+        {% endif %}
+        <div class="flex-between">
+            <span style="color: var(--text-light);">Member since:</span>
+            <strong>{{ current_user.created_at.strftime('%B %Y') }}</strong>
+        </div>
+    </div>
+
+    <h3 style="margin-bottom: 1rem;">📊 Your Statistics</h3>
+    <div class="dashboard-grid mb-4">
+        <div class="stat-card">
+            <span class="stat-icon">📅</span>
+            <div class="stat-value">{{ total_cycles }}</div>
+            <div class="stat-label">Cycles logged</div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">💭</span>
+            <div class="stat-value">{{ total_symptoms }}</div>
+            <div class="stat-label">Symptom logs</div>
+        </div>
+    </div>
+
+    <h3 style="margin-bottom: 1rem;">⚙️ Settings</h3>
+    <div style="background: rgba(244, 114, 182, 0.05); padding: 1.5rem; border-radius: 16px; margin-bottom: 1.5rem;">
+        <div class="flex-between mb-3">
+            <div>
+                <strong>Pregnancy Mode</strong>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 0.25rem;">
+                    Switch to pregnancy tracking dashboard
+                </p>
+            </div>
+            <button onclick="togglePregnancyMode()" class="glass-button glass-button-secondary">
+                {{ 'Disable' if current_user.pregnancy_mode else 'Enable' }}
+            </button>
+        </div>
+        
+        <div class="flex-between">
+            <div>
+                <strong>Dark Mode</strong>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 0.25rem;">
+                    Switch theme appearance
+                </p>
+            </div>
+            <button onclick="toggleDarkMode()" class="glass-button glass-button-secondary">
+                Toggle
+            </button>
+        </div>
+    </div>
+
+    <h3 style="margin-bottom: 1rem;">📥 Export Data</h3>
+    <button onclick="exportData('json')" class="glass-button w-full">
+        Download My Health Data (JSON)
+    </button>
+</div>
+
+<script>
+function togglePregnancyMode() {
+    if (confirm('Are you sure you want to ' + ({{ 'true' if current_user.pregnancy_mode else 'false' }} ? 'disable' : 'enable') + ' pregnancy mode?')) {
+        fetch('/toggle-pregnancy-mode', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'}
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showNotification('Pregnancy mode ' + (data.pregnancy_mode ? 'enabled' : 'disabled'), 'success');
+                setTimeout(() => location.reload(), 1000);
+            }
+        });
+    }
+}
+</script>
+{% endblock %}

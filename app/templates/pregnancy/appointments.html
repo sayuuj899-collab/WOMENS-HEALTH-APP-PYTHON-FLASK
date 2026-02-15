@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+<div class="flex-between mb-4 fade-in">
+    <h2 class="gradient-text">👩‍⚕️ Medical Appointments</h2>
+    <a href="{{ url_for('pregnancy.add_appointment') }}"><button class="glass-button">+ Schedule</button></a>
+</div>
+<div class="table-container fade-in-delay-1">
+    <table>
+        <thead><tr><th>Date & Time</th><th>Type</th><th>Doctor</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for apt in appointments %}
+            <tr>
+                <td>{{ apt.appointment_date.strftime('%b %d, %Y %I:%M %p') }}</td>
+                <td>{{ apt.appointment_type }}</td>
+                <td>{{ apt.doctor_name or '--' }}</td>
+                <td>
+                    <a href="javascript:void(0)" onclick="confirmDelete('{{ url_for('pregnancy.delete_appointment', id=apt.id) }}', 'appointment')" style="color: #EF4444;">Delete</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center" style="padding: 2rem;">No appointments scheduled</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

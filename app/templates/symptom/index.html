@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Symptoms{% endblock %}
+{% block content %}
+<div class="flex-between mb-4 fade-in">
+    <h2 class="gradient-text">💭 Symptom Tracking</h2>
+    <a href="{{ url_for('symptom.add') }}"><button class="glass-button">+ Log Symptoms</button></a>
+</div>
+<div class="table-container fade-in-delay-1">
+    <table>
+        <thead><tr><th>Date</th><th>Mood</th><th>Cramps</th><th>Energy</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for s in symptoms %}
+            <tr>
+                <td>{{ s.date.strftime('%b %d, %Y') }}</td>
+                <td>{{ s.mood if s.mood else '--' }}/10</td>
+                <td>{{ s.cramps if s.cramps else '--' }}/10</td>
+                <td>{{ s.energy if s.energy else '--' }}/10</td>
+                <td>
+                    <a href="{{ url_for('symptom.edit', id=s.id) }}" style="color: var(--primary-pink);">Edit</a>
+                    <a href="javascript:void(0)" onclick="confirmDelete('{{ url_for('symptom.delete', id=s.id) }}', 'symptom')" style="color: #EF4444; margin-left: 1rem;">Delete</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center" style="padding: 2rem;">No symptoms logged yet!</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

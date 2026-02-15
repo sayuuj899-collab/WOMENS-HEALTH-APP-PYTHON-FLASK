@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Cycle Analytics{% endblock %}
+{% block content %}
+<h2 class="gradient-text mb-4 fade-in">📈 Cycle Analytics</h2>
+<div class="glass-card fade-in-delay-1" style="min-height: 400px;">
+    <canvas id="cycleChart" style="max-height: 350px;"></canvas>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+const data = {{ cycle_data | tojson }};
+const labels = data.map(d => d.date);
+const lengths = data.map(d => d.length);
+createLineChart('cycleChart', labels, [{
+    label: 'Cycle Length (days)',
+    data: lengths,
+    borderColor: '#F472B6',
+    backgroundColor: 'rgba(244, 114, 182, 0.1)',
+    tension: 0.4
+}]);
+</script>
+{% endblock %}

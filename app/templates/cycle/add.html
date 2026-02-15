@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Log Period{% endblock %}
+{% block content %}
+<div class="glass-card fade-in" style="max-width: 600px; margin: 0 auto;">
+    <h2 class="gradient-text mb-3">📅 Log New Period</h2>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.start_date.label(class="form-label") }}
+            {{ form.start_date(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.end_date.label(class="form-label") }}
+            {{ form.end_date(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.flow_intensity.label(class="form-label") }}
+            {{ form.flow_intensity(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.notes.label(class="form-label") }}
+            {{ form.notes(class="form-control") }}
+        </div>
+        <button type="submit" class="glass-button w-full">Save Period Log</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Edit Symptoms{% endblock %}
+{% block content %}
+<div class="glass-card fade-in" style="max-width: 600px; margin: 0 auto;">
+    <h2 class="gradient-text mb-3">✏️ Edit Symptoms</h2>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.date.label(class="form-label") }}
+            {{ form.date(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.mood.label(class="form-label") }}
+            {{ form.mood(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.cramps.label(class="form-label") }}
+            {{ form.cramps(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.headache.label(class="form-label") }}
+            {{ form.headache(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.energy.label(class="form-label") }}
+            {{ form.energy(class="form-control") }}
+        </div>
+        <div class="checkbox-group mb-2">
+            {{ form.bloating() }} {{ form.bloating.label() }}
+        </div>
+        <div class="checkbox-group mb-2">
+            {{ form.breast_tenderness() }} {{ form.breast_tenderness.label() }}
+        </div>
+        <div class="checkbox-group mb-3">
+            {{ form.acne() }} {{ form.acne.label() }}
+        </div>
+        <div class="form-group">
+            {{ form.notes.label(class="form-label") }}
+            {{ form.notes(class="form-control") }}
+        </div>
+        <button type="submit" class="glass-button w-full">Update Symptoms</button>
+    </form>
+</div>
+{% endblock %}

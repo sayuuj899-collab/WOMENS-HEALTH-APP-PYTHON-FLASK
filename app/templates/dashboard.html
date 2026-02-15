@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Women's Health App{% endblock %}
+
+{% block content %}
+<!-- Welcome Header -->
+<div class="hero-card fade-in text-center">
+    <h1 class="gradient-text">Hello, {{ current_user.username }}! 👋</h1>
+    <p style="font-size: 1.1rem; color: var(--text-light); margin-top: 0.5rem;">
+        {% if current_user.pregnancy_mode %}
+        Welcome to your pregnancy journey dashboard
+        {% else %}
+        Here's your wellness overview
+        {% endif %}
+    </p>
+</div>
+
+<!-- Health Insights -->
+{% if insights %}
+<div class="mb-4 fade-in-delay-1">
+    <h3 style="margin-bottom: 1rem;">💡 Health Insights</h3>
+    <div class="dashboard-grid">
+        {% for insight in insights %}
+        <div class="alert alert-{{ insight.color if insight.type != 'alert' else 'error' }}" 
+             style="animation: fadeInUp 0.6s ease-out;">
+            <span style="font-size: 1.5rem;">{{ insight.icon }}</span>
+            <div>
+                <strong>{{ insight.title }}</strong>
+                <p style="margin-top: 0.25rem; font-size: 0.95rem;">{{ insight.message }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Pregnancy Mode Dashboard -->
+{% if current_user.pregnancy_mode and pregnancy_data %}
+<div class="glass-card fade-in-delay-1 mb-4">
+    <div class="flex-between mb-3">
+        <h2 style="margin: 0;">🤰 Pregnancy Tracker</h2>
+        <span class="badge badge-pink">Week {{ pregnancy_data.current_week }}</span>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- Progress Circle -->
+        <div class="text-center">
+            <div class="progress-circle">
+                <svg width="200" height="200">
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#F472B6;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#BE185D;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="progress-circle-bg" cx="100" cy="100" r="90"></circle>
+                    <circle class="progress-circle-fill" cx="100" cy="100" r="90" 
+                            data-percentage="{{ pregnancy_data.progress }}"></circle>
+                </svg>
+                <div class="progress-text">
+                    <div class="progress-value">{{ pregnancy_data.current_week }}</div>
+                    <div class="progress-label">Weeks</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div>
+            <div class="stat-card mb-2">
+                <span class="stat-icon">📅</span>
+                <div class="stat-value">{{ pregnancy_data.days_remaining }}</div>
+                <div class="stat-label">Days until due date</div>
+            </div>
+            <div class="stat-card mb-2">
+                <span class="stat-icon">🌟</span>
+                <div class="stat-value">Trimester {{ pregnancy_data.trimester }}</div>
+                <div class="stat-label">Current trimester</div>
+            </div>
+        </div>
+
+        <!-- Baby Size -->
+        <div class="glass-card" style="background: linear-gradient(135deg, rgba(244, 114, 182, 0.1), rgba(190, 24, 93, 0.1));">
+            <h4 style="color: var(--primary-pink); margin-bottom: 1rem;">👶 Baby This Week</h4>
+            <p style="font-size: 1.1rem; color: var(--text-dark);">
+                <strong>{{ pregnancy_data.baby_size }}</strong>
+            </p>
+            <p style="color: var(--text-light); margin-top: 0.5rem; font-size: 0.95rem;">
+                Due date: {{ pregnancy_data.due_date.strftime('%B %d, %Y') }}
+            </p>
+        </div>
+    </div>
+
+    <div class="text-center mt-3">
+        <a href="{{ url_for('pregnancy.index') }}">
+            <button class="glass-button">View Full Pregnancy Tracker →</button>
+        </a>
+    </div>
+</div>
+
+<!-- Cycle Mode Dashboard -->
+{% elif prediction %}
+<div class="dashboard-grid fade-in-delay-1">
+    <!-- Next Period Countdown -->
+    <div class="stat-card">
+        <span class="stat-icon">📅</span>
+        {% if days_until_period is not none %}
+            {% if days_until_period > 0 %}
+                <div class="stat-value">{{ days_until_period }}</div>
+                <div class="stat-label">Days until next period</div>
+            {% elif days_until_period == 0 %}
+                <div class="stat-value">Today!</div>
+                <div class="stat-label">Period expected today</div>
+            {% else %}
+                <div class="stat-value">{{ -days_until_period }}</div>
+                <div class="stat-label">Days since expected period</div>
+            {% endif %}
+        {% else %}
+            <div class="stat-value">--</div>
+            <div class="stat-label">Calculating...</div>
+        {% endif %}
+    </div>
+
+    <!-- Cycle Phase -->
+    {% if phase_info %}
+    <div class="stat-card" style="background: linear-gradient(135deg, rgba(244, 114, 182, 0.1), rgba(190, 24, 93, 0.1));">
+        <span class="stat-icon">{{ phase_info.emoji }}</span>
+        <div class="stat-value" style="font-size: 1.5rem;">{{ phase_info.phase_display }}</div>
+        <div class="stat-label">Current phase</div>
+    </div>
+    {% endif %}
+
+    <!-- Cycle Stats -->
+    <div class="stat-card">
+        <span class="stat-icon">📊</span>
+        <div class="stat-value">{{ prediction.average_cycle_length }}</div>
+        <div class="stat-label">Average cycle length (days)</div>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-icon">✨</span>
+        <div class="stat-value">{{ prediction.cycle_stability_score }}%</div>
+        <div class="stat-label">Cycle stability score</div>
+    </div>
+</div>
+
+<!-- Fertile Window -->
+{% if prediction.fertile_window_start %}
+<div class="glass-card fade-in-delay-2 mt-4">
+    <h3 style="margin-bottom: 1rem;">🌸 Fertile Window</h3>
+    <div class="flex-between">
+        <div>
+            <p style="color: var(--text-light);">
+                <strong>Start:</strong> {{ prediction.fertile_window_start.strftime('%B %d, %Y') }}
+            </p>
+            <p style="color: var(--text-light);">
+                <strong>End:</strong> {{ prediction.fertile_window_end.strftime('%B %d, %Y') }}
+            </p>
+            <p style="color: var(--text-light); margin-top: 0.5rem;">
+                <strong>Ovulation:</strong> {{ prediction.predicted_ovulation.strftime('%B %d, %Y') }}
+            </p>
+        </div>
+        <div class="text-right">
+            <span class="badge badge-purple" style="font-size: 1rem;">
+                {{ prediction.prediction_confidence }}% confidence
+            </span>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% else %}
+<!-- No Data Yet -->
+<div class="glass-card fade-in-delay-1 text-center">
+    <span style="font-size: 4rem; display: block; margin-bottom: 1rem;">📊</span>
+    <h3 style="margin-bottom: 1rem;">Start Tracking Your Cycle</h3>
+    <p style="color: var(--text-light); margin-bottom: 2rem;">
+        Add your first period to begin tracking and receive personalized predictions.
+    </p>
+    <a href="{{ url_for('cycle.add') }}">
+        <button class="glass-button">Log Your First Period 🌸</button>
+    </a>
+</div>
+{% endif %}
+
+<!-- Quick Actions -->
+<div class="glass-card fade-in-delay-2 mt-4">
+    <h3 style="margin-bottom: 1rem;">⚡ Quick Actions</h3>
+    <div class="dashboard-grid">
+        <a href="{{ url_for('cycle.add') }}" style="text-decoration: none;">
+            <button class="glass-button w-full">📅 Log Period</button>
+        </a>
+        <a href="{{ url_for('symptom.add') }}" style="text-decoration: none;">
+            <button class="glass-button w-full">💭 Add Symptoms</button>
+        </a>
+        {% if current_user.pregnancy_mode %}
+        <a href="{{ url_for('pregnancy.add_log') }}" style="text-decoration: none;">
+            <button class="glass-button w-full">📝 Weekly Log</button>
+        </a>
+        <a href="{{ url_for('pregnancy.add_appointment') }}" style="text-decoration: none;">
+            <button class="glass-button w-full">👩‍⚕️ Add Appointment</button>
+        </a>
+        {% else %}
+        <a href="{{ url_for('cycle.analytics') }}" style="text-decoration: none;">
+            <button class="glass-button w-full">📈 View Analytics</button>
+        </a>
+        <a href="{{ url_for('symptom.charts') }}" style="text-decoration: none;">
+            <button class="glass-button w-full">📊 Symptom Charts</button>
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Recent Activity -->
+{% if recent_cycles or recent_symptoms %}
+<div class="dashboard-grid fade-in-delay-2 mt-4">
+    <!-- Recent Cycles -->
+    {% if recent_cycles %}
+    <div class="glass-card">
+        <h3 style="margin-bottom: 1rem;">📅 Recent Cycles</h3>
+        {% for cycle in recent_cycles[:3] %}
+        <div style="padding: 0.75rem; background: rgba(244, 114, 182, 0.05); border-radius: 12px; margin-bottom: 0.5rem;">
+            <div class="flex-between">
+                <span><strong>{{ cycle.start_date.strftime('%b %d, %Y') }}</strong></span>
+                {% if cycle.cycle_length %}
+                <span class="badge badge-pink">{{ cycle.cycle_length }} days</span>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+        <a href="{{ url_for('cycle.index') }}" style="color: var(--primary-pink); text-decoration: none; font-weight: 600; display: block; margin-top: 1rem;">
+            View all →
+        </a>
+    </div>
+    {% endif %}
+
+    <!-- Recent Symptoms -->
+    {% if recent_symptoms %}
+    <div class="glass-card">
+        <h3 style="margin-bottom: 1rem;">💭 Recent Symptoms</h3>
+        {% for symptom in recent_symptoms[:3] %}
+        <div style="padding: 0.75rem; background: rgba(244, 114, 182, 0.05); border-radius: 12px; margin-bottom: 0.5rem;">
+            <strong>{{ symptom.date.strftime('%b %d, %Y') }}</strong>
+            <div style="font-size: 0.9rem; color: var(--text-light); margin-top: 0.25rem;">
+                {% if symptom.mood %}Mood: {{ symptom.mood }}/10 • {% endif %}
+                {% if symptom.energy %}Energy: {{ symptom.energy }}/10{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+        <a href="{{ url_for('symptom.index') }}" style="color: var(--primary-pink); text-decoration: none; font-weight: 600; display: block; margin-top: 1rem;">
+            View all →
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+
+<!-- Upcoming Appointments -->
+{% if upcoming_appointments %}
+<div class="glass-card fade-in-delay-2 mt-4">
+    <h3 style="margin-bottom: 1rem;">👩‍⚕️ Upcoming Appointments</h3>
+    {% for apt in upcoming_appointments %}
+    <div style="padding: 1rem; background: rgba(244, 114, 182, 0.05); border-radius: 12px; margin-bottom: 0.75rem;">
+        <div class="flex-between">
+            <div>
+                <strong style="color: var(--primary-pink);">{{ apt.appointment_type }}</strong>
+                <p style="color: var(--text-light); margin-top: 0.25rem; font-size: 0.95rem;">
+                    📅 {{ apt.appointment_date.strftime('%B %d, %Y at %I:%M %p') }}
+                </p>
+                {% if apt.doctor_name %}
+                <p style="color: var(--text-light); font-size: 0.9rem;">Dr. {{ apt.doctor_name }}</p>
+                {% endif %}
+            </div>
+            <span class="badge badge-green">Upcoming</span>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

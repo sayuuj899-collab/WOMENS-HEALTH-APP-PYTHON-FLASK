@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Setup Pregnancy{% endblock %}
+{% block content %}
+<div class="glass-card fade-in" style="max-width: 600px; margin: 0 auto;">
+    <h2 class="gradient-text mb-3 text-center">🤰 Start Pregnancy Tracking</h2>
+    <p class="text-center mb-4" style="color: var(--text-light);">Congratulations! Let's set up your pregnancy tracker.</p>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.lmp_date.label(class="form-label") }}
+            {{ form.lmp_date(class="form-control") }}
+            <small style="color: var(--text-light);">First day of your last menstrual period</small>
+        </div>
+        <div class="form-group">
+            {{ form.notes.label(class="form-label") }}
+            {{ form.notes(class="form-control") }}
+        </div>
+        <button type="submit" class="glass-button w-full">Initialize Pregnancy Tracker 🎉</button>
+    </form>
+</div>
+{% endblock %}

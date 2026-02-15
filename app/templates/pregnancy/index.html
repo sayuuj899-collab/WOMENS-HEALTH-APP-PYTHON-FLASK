@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Pregnancy Tracker{% endblock %}
+{% block content %}
+<h2 class="gradient-text mb-4 fade-in">🤰 Pregnancy Journey</h2>
+{% if pregnancy_data %}
+<div class="glass-card fade-in-delay-1 mb-4">
+    <div class="text-center mb-3">
+        <h1 style="font-size: 3rem; color: var(--primary-pink);">Week {{ pregnancy_data.current_week }}</h1>
+        <p style="font-size: 1.2rem; color: var(--text-light);">Trimester {{ pregnancy_data.trimester }}</p>
+    </div>
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <div class="stat-value">{{ pregnancy_data.days_remaining }}</div>
+            <div class="stat-label">Days to go</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ pregnancy_data.baby_size }}</div>
+            <div class="stat-label">Baby size</div>
+        </div>
+    </div>
+</div>
+<div class="flex gap-2 mb-4">
+    <a href="{{ url_for('pregnancy.add_log') }}" class="w-full"><button class="glass-button w-full">Add Weekly Log</button></a>
+    <a href="{{ url_for('pregnancy.appointments') }}" class="w-full"><button class="glass-button w-full">Appointments</button></a>
+</div>
+{% endif %}
+{% endblock %}

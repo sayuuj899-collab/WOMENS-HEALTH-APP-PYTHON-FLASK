@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Cycle Tracking{% endblock %}
+{% block content %}
+<div class="flex-between mb-4 fade-in">
+    <h2 class="gradient-text">📅 Cycle Tracking</h2>
+    <a href="{{ url_for('cycle.add') }}"><button class="glass-button">+ Log Period</button></a>
+</div>
+{% if prediction %}
+<div class="glass-card fade-in-delay-1 mb-4">
+    <h3 class="mb-3">📊 Cycle Statistics</h3>
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <div class="stat-value">{{ prediction.average_cycle_length }}</div>
+            <div class="stat-label">Avg Cycle Length</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ prediction.cycle_stability_score }}%</div>
+            <div class="stat-label">Stability Score</div>
+        </div>
+    </div>
+</div>
+{% endif %}
+<div class="table-container fade-in-delay-2">
+    <table>
+        <thead><tr><th>Start Date</th><th>End Date</th><th>Length</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for cycle in cycles %}
+            <tr>
+                <td>{{ cycle.start_date.strftime('%b %d, %Y') }}</td>
+                <td>{{ cycle.end_date.strftime('%b %d, %Y') if cycle.end_date else 'Ongoing' }}</td>
+                <td>{{ cycle.cycle_length or '--' }} days</td>
+                <td>
+                    <a href="{{ url_for('cycle.edit', id=cycle.id') }}" style="color: var(--primary-pink);">Edit</a>
+                    <a href="javascript:void(0)" onclick="confirmDelete('{{ url_for('cycle.delete', id=cycle.id) }}', 'cycle')" style="color: #EF4444; margin-left: 1rem;">Delete</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center" style="padding: 2rem;">No cycles logged yet!</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

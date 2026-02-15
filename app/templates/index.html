@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Women's Health App{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-card fade-in">
+    <h1 class="gradient-text" style="font-size: 3.5rem; margin-bottom: 1.5rem;">
+        Your Personal Health Companion
+    </h1>
+    <p style="font-size: 1.25rem; color: var(--text-light); max-width: 600px; margin: 0 auto 2rem;">
+        Track your menstrual cycle, manage symptoms, and monitor pregnancy—all in one beautiful, private space.
+    </p>
+    <div class="flex-center gap-2">
+        <a href="{{ url_for('auth.register') }}">
+            <button class="glass-button">Get Started Free 🌸</button>
+        </a>
+        <a href="{{ url_for('auth.login') }}">
+            <button class="glass-button glass-button-secondary">Sign In</button>
+        </a>
+    </div>
+</div>
+
+<!-- Features Grid -->
+<div class="dashboard-grid fade-in-delay-1" style="margin-top: 3rem;">
+    <div class="glass-card">
+        <span class="stat-icon">📅</span>
+        <h3 style="color: var(--primary-pink); margin-bottom: 0.75rem;">Cycle Tracking</h3>
+        <p style="color: var(--text-light);">
+            Smart predictions for your next period, ovulation, and fertile window based on your unique cycle patterns.
+        </p>
+    </div>
+
+    <div class="glass-card fade-in-delay-1">
+        <span class="stat-icon">💭</span>
+        <h3 style="color: var(--primary-pink); margin-bottom: 0.75rem;">Symptom Monitoring</h3>
+        <p style="color: var(--text-light);">
+            Log daily symptoms including mood, energy, cramps, and more. Visualize patterns with beautiful charts.
+        </p>
+    </div>
+
+    <div class="glass-card fade-in-delay-1">
+        <span class="stat-icon">🤰</span>
+        <h3 style="color: var(--primary-pink); margin-bottom: 0.75rem;">Pregnancy Tracking</h3>
+        <p style="color: var(--text-light);">
+            Week-by-week journey with your baby. Track development, appointments, and health metrics.
+        </p>
+    </div>
+
+    <div class="glass-card fade-in-delay-2">
+        <span class="stat-icon">📊</span>
+        <h3 style="color: var(--primary-pink); margin-bottom: 0.75rem;">Smart Insights</h3>
+        <p style="color: var(--text-light);">
+            AI-powered health recommendations and alerts based on your tracking data and patterns.
+        </p>
+    </div>
+
+    <div class="glass-card fade-in-delay-2">
+        <span class="stat-icon">🔒</span>
+        <h3 style="color: var(--primary-pink); margin-bottom: 0.75rem;">Private & Secure</h3>
+        <p style="color: var(--text-light);">
+            Your data is encrypted and protected. Only you have access to your personal health information.
+        </p>
+    </div>
+
+    <div class="glass-card fade-in-delay-2">
+        <span class="stat-icon">✨</span>
+        <h3 style="color: var(--primary-pink); margin-bottom: 0.75rem;">Beautiful Design</h3>
+        <p style="color: var(--text-light);">
+            Gorgeous glassmorphism UI with dark mode. A delightful experience that makes tracking enjoyable.
+        </p>
+    </div>
+</div>
+
+<!-- Call to Action -->
+<div class="glass-card text-center fade-in-delay-2" style="margin-top: 3rem; padding: 3rem;">
+    <h2 class="gradient-text" style="margin-bottom: 1rem;">Ready to take control of your health?</h2>
+    <p style="font-size: 1.1rem; color: var(--text-light); margin-bottom: 2rem;">
+        Join thousands of women who trust us with their wellness journey.
+    </p>
+    <a href="{{ url_for('auth.register') }}">
+        <button class="glass-button" style="font-size: 1.1rem; padding: 1rem 3rem;">
+            Start Tracking Today 💖
+        </button>
+    </a>
+</div>
+{% endblock %}
